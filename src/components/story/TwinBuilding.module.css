@@ -1,0 +1,144 @@
+.root {
+  pointer-events: none;
+}
+
+.root svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: square;
+}
+
+.root text {
+  stroke: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.building > * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.6;
+}
+
+.building > [data-small] {
+  stroke-width: 1.1;
+}
+
+/* Civil: ink on paper, accent for the setting-out. */
+.drawing .building {
+  stroke: var(--ink);
+}
+
+.drawing .building > [data-small] {
+  fill: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.drawing .extra {
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.drawing .extra * {
+  vector-effect: non-scaling-stroke;
+}
+
+.drawing .extra text {
+  fill: var(--accent);
+}
+
+.gridLine {
+  stroke-dasharray: 10 5 2 5;
+  opacity: 0.55;
+}
+
+.drawing circle {
+  fill: var(--bg);
+}
+
+.root .bubble {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Studio: the same school as an app, amber on night. */
+.wireframe .building {
+  stroke: var(--accent);
+}
+
+.wireframe .building > [data-small] {
+  stroke: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.wireframe .extra text {
+  fill: var(--ink-muted);
+}
+
+.node {
+  fill: var(--bg);
+  stroke: var(--accent);
+  vector-effect: non-scaling-stroke;
+}
+
+.scan {
+  fill: color-mix(in srgb, var(--accent) 35%, transparent);
+  opacity: 0;
+}
+
+.root .caption {
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  fill: var(--ink-muted);
+}
+
+/* Drawn in on load. Reduced motion skips straight to the finished drawing. */
+@media (prefers-reduced-motion: no-preference) {
+  .building > * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1100ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    animation-delay: calc(250ms + var(--i) * 55ms);
+  }
+
+  .wireframe .building > * {
+    animation-delay: calc(500ms + var(--i) * 55ms);
+  }
+
+  .extra,
+  .caption {
+    opacity: 0;
+    animation: fade 600ms cubic-bezier(0.23, 1, 0.32, 1) 1500ms forwards;
+  }
+
+  .scan {
+    animation: scan 5s linear 2400ms infinite;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(258px);
+  }
+}

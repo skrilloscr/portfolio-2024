@@ -1,0 +1,36 @@
+.root {
+  display: block;
+}
+
+/* Each word is its own mask so letters rise from a hidden baseline. */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.06em;
+  vertical-align: top;
+}
+
+.letter {
+  display: inline-block;
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+
+.typing::after {
+  content: '';
+  display: inline-block;
+  width: 0.55ch;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}

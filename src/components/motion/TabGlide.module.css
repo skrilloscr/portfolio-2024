@@ -1,0 +1,49 @@
+.list {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  flex: none;
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 160ms ease;
+}
+
+.selected {
+  color: var(--button-ink);
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--button);
+}
+
+.text {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:not(.selected):hover {
+    color: var(--ink);
+  }
+}

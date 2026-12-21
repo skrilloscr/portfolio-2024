@@ -1,0 +1,94 @@
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  touch-action: manipulation;
+}
+
+.bars {
+  display: grid;
+  gap: 4px;
+  width: 14px;
+}
+
+.bars span {
+  display: block;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 200ms var(--ease-out);
+}
+
+.bars[data-open='true'] span:first-child {
+  transform: translateY(2.75px) rotate(45deg);
+}
+
+.bars[data-open='true'] span:last-child {
+  transform: translateY(-2.75px) rotate(-45deg);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 32px -8px rgba(0, 0, 0, 0.28);
+}
+
+.panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.panel a:active {
+  background: var(--surface-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel a:hover {
+    background: var(--surface-2);
+  }
+}
+
+@media (max-width: 480px) {
+  .trigger {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .triggerText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

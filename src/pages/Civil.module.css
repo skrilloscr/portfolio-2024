@@ -1,0 +1,546 @@
+.h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.h2Big {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.h3 {
+  margin-top: var(--space-7);
+  font-size: 1.1rem;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.stage {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: var(--space-4);
+}
+
+/* Stage 01 · Survey */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100svh - 64px);
+  display: grid;
+  align-items: end;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(rgba(36, 73, 184, 0.08) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgba(36, 73, 184, 0.08) 1px, transparent 1px) 0 0 / 120px 120px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Survey crosshair that follows the pointer (fine pointers only). */
+.survey {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.hero[data-pointer='in'] .survey {
+  opacity: 1;
+}
+
+.crossX,
+.crossY {
+  position: absolute;
+  background: var(--accent);
+  opacity: 0.45;
+}
+
+.crossX {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  transform: translateY(var(--my, 50%));
+}
+
+.crossY {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  transform: translateX(var(--mx, 50%));
+}
+
+.readout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(calc(var(--mx, 0px) + 12px), calc(var(--my, 0px) + 10px));
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--bg);
+  padding: 2px 6px;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.heroInner {
+  position: relative;
+  padding-block: var(--space-9) var(--space-7);
+}
+
+.heroAvatar {
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--space-9) + 64px);
+  width: clamp(200px, 22vw, 320px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 10px var(--bg), 0 0 0 11px var(--line-strong);
+}
+
+.heroAvatar > div {
+  translate: 0 5%;
+}
+
+.byline {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: var(--space-6);
+}
+
+.byline span + span {
+  color: var(--ink-muted);
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 7.6vw, 8.6rem);
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  max-width: 13ch;
+}
+
+.heroFoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+
+.heroLede {
+  max-width: 54ch;
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  color: var(--ink-muted);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.dimension {
+  position: relative;
+  margin-top: var(--space-8);
+  height: 28px;
+}
+
+.dimLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 12px;
+  translate: 0 -50%;
+  transform-origin: left center;
+  border-left: 1.5px solid var(--ink);
+  border-right: 1.5px solid var(--ink);
+}
+
+.dimLine::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--ink);
+}
+
+.dimText {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 0 var(--space-3);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* Stage 02 · Programme */
+.record {
+  padding-block: var(--space-10) var(--space-9);
+}
+
+.recordHead {
+  padding-bottom: var(--space-6);
+}
+
+.recordHead .muted {
+  margin-top: var(--space-3);
+}
+
+.gantt {
+  position: relative;
+  padding-top: 28px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.ruler {
+  position: absolute;
+  top: 6px;
+  left: calc(min(36%, 360px) + var(--space-5));
+  right: 0;
+  height: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.ruler span {
+  position: absolute;
+  top: 0;
+}
+
+.ruler span:not(:first-child) {
+  translate: -50% 0;
+}
+
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: min(36%, 360px) 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+
+.barLabel {
+  display: grid;
+  gap: 2px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.barCat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .barLabel:hover {
+    color: var(--accent);
+  }
+}
+
+.barTrack {
+  position: relative;
+  height: 34px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 6.5));
+}
+
+/* Hatched like a section cut. */
+.bar {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transform-origin: left center;
+  background:
+    repeating-linear-gradient(-45deg, rgba(36, 73, 184, 0.22) 0 2px, transparent 2px 7px),
+    rgba(36, 73, 184, 0.06);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.barDays {
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent);
+  background: var(--bg);
+  margin-right: -1px;
+  translate: calc(100% + 2px) 0;
+}
+
+/* The longest bars have no room past their end: label them inside. */
+.barDays[data-inside] {
+  translate: none;
+  margin-right: 6px;
+}
+
+/* Stage 03 · Structure */
+.projects {
+  padding-block: var(--space-9) var(--space-10);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+/* Stage 05 · Method */
+.approach {
+  padding-block: var(--space-10) var(--space-9);
+}
+
+.steps {
+  list-style: none;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.steps li {
+  padding-top: var(--space-5);
+  border-top: 1.5px solid var(--ink);
+}
+
+.stepNo {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: var(--space-4);
+}
+
+.steps h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+}
+
+.steps p {
+  margin-top: var(--space-3);
+  color: var(--ink-muted);
+}
+
+/* Stage 06 · Handover */
+.about {
+  padding-block: var(--space-9);
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.aboutText > p {
+  margin-top: var(--space-5);
+  font-size: 1.1rem;
+  max-width: 58ch;
+}
+
+.toolList {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.toolList li {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.92rem;
+}
+
+/* The sheet: portrait above a drawing title block. */
+.sheet {
+  background: var(--surface);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.2;
+  object-fit: cover;
+  object-position: 50% 12%;
+  background: var(--surface-2);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.titleBlock {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ink);
+}
+
+.titleBlock li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--surface);
+}
+
+.titleBlock li span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.titleBlock li strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tbWide {
+  grid-column: 1 / -1;
+}
+
+.titleBlock .tbWide strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+/* Bridge */
+.bridge {
+  padding-block: var(--space-6) var(--space-9);
+}
+
+.bridgeCard {
+  min-height: auto;
+  padding: clamp(32px, 6vw, 72px);
+  border-radius: var(--radius-l);
+}
+
+.bridgeKicker {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+.bridgeTitle {
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  max-width: 22ch;
+}
+
+.bridgeTitle a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.bridgeText {
+  margin: var(--space-5) 0 var(--space-6);
+  color: var(--ink-muted);
+  max-width: 56ch;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .heroFoot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .heroAvatar {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 120px;
+    margin: 11px 0 var(--space-6) 11px; /* keep the outer ring inside the gutter */
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+  }
+  .grid,
+  .steps,
+  .aboutGrid {
+    grid-template-columns: 1fr;
+  }
+  .barRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+  }
+  .ruler {
+    display: none;
+  }
+  .barTrack {
+    margin-right: 76px;
+  }
+  .dimText {
+    font-size: 0.66rem;
+  }
+}

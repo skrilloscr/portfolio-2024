@@ -1,0 +1,308 @@
+.page {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #0b0c0f;
+}
+
+/* Name and portrait ride the seam, above both worlds. */
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 22px 6px 6px;
+  border-radius: 999px;
+  background: #faf7f1;
+  color: #13203b;
+  box-shadow:
+    0 0 0 1px rgba(19, 32, 59, 0.12),
+    0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.identityOnSeam {
+  position: absolute;
+  z-index: 5;
+  top: clamp(20px, 4vh, 40px);
+  left: 0;
+  pointer-events: none;
+}
+
+.identityOnSeam > * {
+  translate: -50% 0;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  outline-offset: -6px;
+}
+
+.identityStatic {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.photo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #e9e3d6 50%, #1c1f26 50%);
+}
+
+.photo > div {
+  scale: 1.6;
+  translate: 7% 13%;
+}
+
+.name {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.split {
+  position: absolute;
+  inset: 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.over {
+  z-index: 2;
+}
+
+.under {
+  z-index: 1;
+}
+
+/* Content areas never move; the seam only reveals more or less of each world. */
+.civilArea {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+.studioArea {
+  position: absolute;
+  inset: 0 0 0 auto;
+}
+
+.seam {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  overflow: visible;
+  background: linear-gradient(to bottom, transparent, rgba(233, 180, 76, 0.7) 30%, rgba(233, 180, 76, 0.7) 70%, transparent);
+  pointer-events: none;
+}
+
+.half {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  height: 100%;
+  padding: clamp(28px, 6vw, 88px);
+  padding-top: clamp(96px, 14vh, 140px);
+  text-decoration: none;
+  color: var(--ink);
+  outline-offset: -6px;
+}
+
+.civilBg {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--grid) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--grid) 60%, transparent) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: -1px -1px;
+}
+
+.studioHalf {
+  justify-content: flex-end;
+}
+
+.studioBg {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(70% 60% at 85% 20%, rgba(233, 180, 76, 0.1), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.content {
+  max-width: 30rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.civilHalf .title {
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.studioHalf .title {
+  font-size: clamp(2rem, 3.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+  font-stretch: 112.5%;
+}
+
+.lede {
+  margin-top: var(--space-5);
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-7);
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-ink);
+  font-weight: 550;
+}
+
+.cta :global(.arrow) {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .half:hover .cta :global(.arrow) {
+    transform: translateX(4px);
+  }
+}
+
+
+/* The same school in both worlds, in the band the seam travels (42-65%), so the seam x-rays it. */
+.twin {
+  position: absolute;
+  z-index: 1;
+  left: 41.5vw; /* the drawing's left margin lands just past the studio-hover seam (42%) */
+  width: min(28vw, 560px);
+  top: 54%;
+  translate: 0 -40%;
+}
+
+@media (max-width: 1200px) {
+  .twin {
+    left: 42vw;
+    width: 24vw;
+  }
+}
+
+/* Phones: two stacked blocks, no seam. */
+.stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  height: 100%;
+}
+
+.stack .layer {
+  position: relative;
+  inset: auto;
+}
+
+.stack .fill {
+  position: relative;
+  height: 100%;
+}
+
+
+/* Phones, and short screens such as a phone held sideways. */
+@media (max-width: 760px), (max-height: 560px) {
+  .page {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+  .stack {
+    grid-template-rows: auto auto;
+  }
+  .half {
+    min-height: 50svh;
+    padding: 96px 24px 40px;
+  }
+  .stack .layer:last-child .half {
+    padding-top: 48px;
+  }
+  .studioHalf {
+    justify-content: flex-start;
+  }
+  .title {
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+  }
+  .cta {
+    margin-top: var(--space-5);
+  }
+  .stack .fill {
+    height: auto;
+  }
+  .stack .twin {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: min(78%, 320px);
+    margin: 0 24px 48px;
+  }
+}

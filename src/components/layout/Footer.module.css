@@ -1,0 +1,40 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom));
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5) var(--space-6);
+}
+
+.home {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.links a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.copy {
+  margin-left: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

@@ -1,0 +1,135 @@
+.rail {
+  position: fixed;
+  left: clamp(12px, 1.6vw, 28px);
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 5;
+  display: none;
+  width: 150px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.percent {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+}
+
+.track::before,
+.fill {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 6px;
+  width: 1.5px;
+  background: var(--line-strong);
+}
+
+.fill {
+  background: var(--accent);
+  transform-origin: top;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 0;
+  transition: color 200ms var(--ease-out);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  transition:
+    background-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.item[data-done='true'] .dot {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.item[data-active='true'] {
+  color: var(--ink);
+}
+
+.item[data-active='true'] .dot {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  transform: scale(1.25);
+}
+
+/* Civil: square survey markers. Studio: round commits. */
+.studio .dot {
+  border-radius: 999px;
+}
+
+.hash {
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+/* Full rail only where it clears the content column; a bare progress spine where it is tighter. */
+@media (min-width: 1400px) {
+  .rail {
+    display: block;
+    width: 14px;
+  }
+  .head,
+  .label,
+  .hash {
+    display: none;
+  }
+}
+
+@media (min-width: 1720px) {
+  .rail {
+    width: 190px;
+  }
+  .head {
+    display: flex;
+  }
+  .label,
+  .hash {
+    display: inline;
+  }
+}
