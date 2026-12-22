@@ -6,6 +6,10 @@ import mediaPlayer from '../assets/studio/media-player.png';
 import spaceQuiz from '../assets/studio/space-quiz.png';
 import netflixClone from '../assets/studio/netflix-clone.png';
 import milmaShoppe from '../assets/studio/milma-shoppe.png';
+import sitePilot from '../assets/studio/sitepilot-ai.webp';
+import cinematic3d from '../assets/studio/cinematic-3d-site.webp';
+import mothByCloth from '../assets/studio/moth-by-cloth.webp';
+import artifitia from '../assets/studio/artifitia.webp';
 
 const TODO_SHOT = 'Add a screenshot';
 const TODO_WRITEUP = 'Midhun to check write-up';
@@ -26,7 +30,7 @@ export const studioProjects = [
     summary:
       'A project-management platform for construction and fit-out: programme, critical path, subcontractor work packages and verified progress, in one place.',
     links: {},
-    image: null,
+    image: sitePilot,
     detail: {
       problem:
         'A project manager running several fit-out jobs juggles programmes, subcontractors, progress claims and site evidence across spreadsheets, chats and email. Nothing shows the real status of a project in one place.',
@@ -41,7 +45,7 @@ export const studioProjects = [
       ],
       role: 'Founder and sole builder: product design from my own project-engineering work, architecture and full-stack development.',
     },
-    todo: [TODO_SHOT, TODO_WRITEUP],
+    todo: [TODO_WRITEUP],
   },
   {
     slug: 'business-services-3d-site',
@@ -85,7 +89,9 @@ export const studioProjects = [
     summary:
       'An immersive scroll-driven 3D site where a videographer walks a Dubai boulevard, and each stop reveals a section of the studio’s work.',
     links: {},
-    image: null,
+    image: cinematic3d,
+    // Keep the walker and the section panel when a card crops the 2:1 frame.
+    imagePosition: '68% top',
     detail: {
       problem:
         'A photo and film studio wanted a website that feels like their work: cinematic, memorable and nothing like a template.',
@@ -99,7 +105,7 @@ export const studioProjects = [
       ],
       role: 'Concept, 3D direction and development.',
     },
-    todo: [TODO_SHOT, TODO_WRITEUP],
+    todo: [TODO_WRITEUP],
   },
   {
     slug: 'moth-by-cloth',
@@ -112,7 +118,7 @@ export const studioProjects = [
     year: 2026,
     summary: 'A MERN clothing store with a catalogue, cart, wishlist, accounts and checkout.',
     links: { github: 'https://github.com/skrilloscr/MOTH-BY-CLOTH' },
-    image: null,
+    image: mothByCloth,
     detail: {
       problem: 'A clothing label needs a storefront where shoppers can browse, save favourites and check out.',
       built:
@@ -125,7 +131,7 @@ export const studioProjects = [
       ],
       role: 'Design and full-stack development.',
     },
-    todo: [TODO_SHOT, TODO_WRITEUP],
+    todo: [TODO_WRITEUP],
   },
   {
     slug: 'artifitia',
@@ -141,14 +147,14 @@ export const studioProjects = [
       github: 'https://github.com/skrilloscr/artifitia',
       live: 'https://artifitia-fawn.vercel.app',
     },
-    image: null,
+    image: artifitia,
     detail: {
       problem: 'TODO(Midhun): one or two sentences on what Artifitia is for.',
       built: 'A multi-page React app using React Router and React Bootstrap, deployed on Vercel.',
       features: ['Multi-page routing', 'Responsive Bootstrap layout', 'Live deployment on Vercel'],
       role: 'Front-end development.',
     },
-    todo: [TODO_SHOT, TODO_WRITEUP],
+    todo: [TODO_WRITEUP],
   },
 
   // Earlier builds: links copied from the previous portfolio.

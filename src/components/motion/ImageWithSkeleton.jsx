@@ -5,8 +5,9 @@ import styles from './ImageWithSkeleton.module.css';
 /**
  * Reserves its aspect ratio, shimmers until the image loads, then hands off to the image
  * with a short fade and settle. A missing or broken src shows a Placeholder.
+ * `position` (an object-position value) picks which part survives when the frame crops.
  */
-export default function ImageWithSkeleton({ src, alt, ratio = '4 / 3', variant = 'civil', className = '', placeholderLabel }) {
+export default function ImageWithSkeleton({ src, alt, ratio = '4 / 3', variant = 'civil', className = '', placeholderLabel, position }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const img = useRef(null);
@@ -31,6 +32,7 @@ export default function ImageWithSkeleton({ src, alt, ratio = '4 / 3', variant =
             loading="lazy"
             decoding="async"
             className={`${styles.img} ${loaded ? styles.loaded : ''}`}
+            style={position ? { objectPosition: position } : undefined}
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
           />

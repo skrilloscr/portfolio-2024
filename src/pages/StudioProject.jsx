@@ -59,7 +59,7 @@ export default function StudioProject() {
         </header>
 
         <div className={`container ${styles.hero}`}>
-          <ImageWithSkeleton src={project.image} alt="" ratio="16 / 9" variant="studio" placeholderLabel="Screenshot coming soon" />
+          <ImageWithSkeleton src={project.image} alt="" ratio="16 / 9" variant="studio" position={project.imagePosition} placeholderLabel="Screenshot coming soon" />
           <div className={styles.like}>
             <LikeHeart id={`studio:${project.slug}`} title={project.title} />
           </div>

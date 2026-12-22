@@ -30,6 +30,7 @@ export default function ProjectCard({ project, variant, to, meta, actions, index
               alt={project.image ? `${project.title} screenshot` : ''}
               ratio={size === 'wide' ? '16 / 9' : '4 / 3'}
               variant={variant}
+              position={project.imagePosition}
               placeholderLabel={variant === 'civil' ? 'Site photo coming soon' : 'Screenshot coming soon'}
             />
             <div className={styles.like}>

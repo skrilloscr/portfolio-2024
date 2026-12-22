@@ -13,6 +13,11 @@ it('shows a skeleton until the image loads', () => {
   expect(screen.queryByTestId('skeleton')).not.toBeInTheDocument();
 });
 
+it('applies a crop anchor to the image when given one', () => {
+  render(<ImageWithSkeleton src="/x.png" alt="Scene" variant="studio" position="80% top" />);
+  expect(screen.getByAltText('Scene').style.objectPosition).toBe('80% top');
+});
+
 it('reserves its aspect ratio', () => {
   const { container } = render(<ImageWithSkeleton src="/x.png" alt="a" ratio="16 / 9" />);
   expect(container.firstChild.style.aspectRatio).toBe('16 / 9');
