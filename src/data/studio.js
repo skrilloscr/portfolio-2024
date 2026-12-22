@@ -12,8 +12,6 @@ import mothByCloth from '../assets/studio/moth-by-cloth.webp';
 import artifitia from '../assets/studio/artifitia.webp';
 import businessServices from '../assets/studio/business-services-3d-site.webp';
 
-const TODO_WRITEUP = 'Midhun to check write-up';
-
 export const studioKinds = ['Web app', 'Website', 'Game', 'Clone/UI'];
 
 export const studioProjects = [
@@ -23,29 +21,30 @@ export const studioProjects = [
     tier: 'recent',
     featured: true,
     kind: 'Web app',
-    stack: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'Redis', 'TypeScript'],
-    tags: ['construction', 'project management', 'saas', 'fit-out'],
+    stack: ['Next.js', 'NestJS', 'Expo', 'Prisma', 'PostgreSQL', 'TypeScript'],
+    tags: ['construction', 'project management', 'saas', 'fit-out', 'mobile', 'ai'],
     status: 'In progress',
     year: 2026,
     summary:
-      'A project-management platform for construction and fit-out: programme, critical path, subcontractor work packages and verified progress, in one place.',
+      'A project-management platform for construction and fit-out that I’m building from what I see on site: programme, subcontractors, site quality, documents and commercial control in one place.',
     links: {},
     image: sitePilot,
     detail: {
       problem:
         'A project manager running several fit-out jobs juggles programmes, subcontractors, progress claims and site evidence across spreadsheets, chats and email. Nothing shows the real status of a project in one place.',
       built:
-        'A multi-project platform with a NestJS API, a background worker and a Next.js web app in a TypeScript monorepo. It brings programme control, subcontractor packages and progress verification together, with mobile site quality, AI assistants and automation planned next.',
+        'A TypeScript monorepo with a NestJS API, a background worker, a Next.js web app and an Expo mobile app for site teams. The programme, site-quality, document, AI and commercial modules are built; automation and production hardening are still in progress, and it isn’t running on live projects yet.',
       features: [
         'Programme with WBS, critical-path scheduling, Gantt and approved baselines',
-        'Subcontractor work packages with a full task lifecycle',
-        'Versioned progress submissions with evidence and verification',
-        'Planned vs reported vs verified progress rolled up per project',
-        'Roles and permissions, audit log, live notifications and reminders',
+        'Subcontractor work packages, progress submissions with photo evidence, and verification',
+        'Mobile app for site teams: tasks, daily reports, snags, inspections, RFIs and NCRs, with an offline outbox',
+        'Document register with revisions, a drawing viewer and transmittals',
+        'AI summaries, schedule analysis and daily briefings that cite their sources and never change records',
+        'Bill of quantities, tenders, subcontract orders, variations and valuations',
+        'Roles and permissions, four-eyes approvals and an audit log that can’t be rewritten',
       ],
       role: 'Founder and sole builder: product design from my own project-engineering work, architecture and full-stack development.',
     },
-    todo: [TODO_WRITEUP],
   },
   {
     slug: 'business-services-3d-site',
@@ -65,23 +64,24 @@ export const studioProjects = [
       problem:
         'A business-services firm needed a site that feels premium, works fully in English and Arabic, and turns visitors into enquiries the team can follow up.',
       built:
-        'A React and Three.js front end with a full right-to-left Arabic mode, backed by an Express API that validates enquiries, stores them in MongoDB and notifies the team.',
+        'A React, React Three Fiber and Tailwind front end with a full right-to-left Arabic mode and a page for each service, backed by an Express API that validates enquiries, stores them in MongoDB and emails the team.',
       features: [
         'Interactive 3D hero built with Three.js',
         'English and Arabic with full right-to-left layout',
+        'A page for each service, in both languages',
         'Validated enquiry form saved to MongoDB with email alerts',
+        'Spam protection and rate limiting on the enquiry API',
         'Click-to-call and WhatsApp contact paths',
       ],
       role: 'Design and full-stack development.',
     },
-    todo: [TODO_WRITEUP],
   },
   {
     slug: 'cinematic-media-site',
     title: 'Cinematic 3D Media Studio Website',
     tier: 'recent',
     kind: 'Website',
-    stack: ['React', 'Three.js', 'TypeScript', 'Vite', 'Playwright'],
+    stack: ['React', 'Three.js', 'TypeScript', 'React Three Fiber', 'Vite', 'Playwright'],
     tags: ['client work', '3d', 'scroll', 'webgl', 'animation'],
     status: 'In progress',
     year: 2026,
@@ -101,37 +101,37 @@ export const studioProjects = [
         'Scroll-as-throttle walking with wheel, trackpad, touch and keys',
         'Animated character with camera moments at each section',
         'Performance tiers so it runs on phones and laptops',
+        'Respects reduced-motion settings',
         'Browser-tested scenes with automated screenshots',
       ],
       role: 'Concept, 3D direction and development.',
     },
-    todo: [TODO_WRITEUP],
   },
   {
     slug: 'moth-by-cloth',
     title: 'MOTH BY CLOTH',
     tier: 'recent',
     kind: 'Web app',
-    stack: ['React', 'Vite', 'Tailwind CSS', 'Express', 'MongoDB', 'JWT'],
-    tags: ['ecommerce', 'clothing', 'store', 'mern'],
-    status: 'Shipped',
+    stack: ['React', 'Express', 'MongoDB', 'Tailwind CSS', 'Three.js', 'JWT'],
+    tags: ['ecommerce', 'clothing', 'store', 'mern', '3d'],
+    status: 'Built',
     year: 2026,
-    summary: 'A MERN clothing store with a catalogue, cart, wishlist, accounts and checkout.',
+    summary: 'A MERN clothing store with a 3D hero, filters, cart, wishlist, accounts and a demo checkout.',
     links: { github: 'https://github.com/skrilloscr/MOTH-BY-CLOTH' },
     image: mothByCloth,
     detail: {
-      problem: 'A clothing label needs a storefront where shoppers can browse, save favourites and check out.',
+      problem: 'An online clothing store needs somewhere shoppers can browse, filter by size and colour, save favourites and check out.',
       built:
-        'A React and Tailwind storefront with motion, backed by an Express and MongoDB API with JWT accounts.',
+        'A React and Tailwind storefront with a Three.js hero, motion and a light/dark theme, backed by an Express and MongoDB API with JWT accounts. Carts, wishlists and orders are saved to each account; checkout is a demo and takes no real payment.',
       features: [
-        'Product catalogue and product detail pages',
-        'Cart, wishlist and checkout flow',
+        'Catalogue filtered by category, size, colour and price, with sorting',
+        'Product pages with size selection',
+        'Cart, wishlist and orders saved to your account',
         'Register and login with hashed passwords and JWT',
-        'Animated, responsive UI',
+        'Three.js hero, page transitions and a light/dark theme',
       ],
       role: 'Design and full-stack development.',
     },
-    todo: [TODO_WRITEUP],
   },
   {
     slug: 'artifitia',
@@ -139,22 +139,29 @@ export const studioProjects = [
     tier: 'recent',
     kind: 'Web app',
     stack: ['React', 'React Router', 'Bootstrap'],
-    tags: ['mern', 'react'],
+    tags: ['react', 'catalogue', 'ecommerce'],
     status: 'Live',
     year: 2024,
-    summary: 'A React project built with React Router and Bootstrap, deployed on Vercel.',
+    summary: 'A laptop-shop catalogue in React: categories, products, pagination, a product page and a wishlist.',
     links: {
       github: 'https://github.com/skrilloscr/artifitia',
       live: 'https://artifitia-fawn.vercel.app',
     },
     image: artifitia,
     detail: {
-      problem: 'TODO(Midhun): one or two sentences on what Artifitia is for.',
-      built: 'A multi-page React app using React Router and React Bootstrap, deployed on Vercel.',
-      features: ['Multi-page routing', 'Responsive Bootstrap layout', 'Live deployment on Vercel'],
+      problem:
+        'An early React exercise: a shop catalogue you can manage from the browser, adding categories, subcategories and products, then browsing them and saving favourites.',
+      built:
+        'A Create React App front end with React Router and React Bootstrap, deployed on Vercel. The data lives in the browser, so there’s no backend, and the sign-in and sign-up screens are front end only.',
+      features: [
+        'Add categories, subcategories and products from the page',
+        'Product grid with pagination, six per page',
+        'Product page with RAM variant and quantity',
+        'Wishlist toggle on each product',
+        'Sign-in and sign-up screens',
+      ],
       role: 'Front-end development.',
     },
-    todo: [TODO_WRITEUP],
   },
 
   // Earlier builds: links copied from the previous portfolio.

@@ -81,6 +81,15 @@ describe('studio projects', () => {
     expect(featured[0].slug).toBe('sitepilot-ai');
   });
 
+  it('ships no placeholder text or open review notes on recent projects', () => {
+    studioProjects
+      .filter((p) => p.tier === 'recent')
+      .forEach((p) => {
+        expect(JSON.stringify([p.summary, p.detail]), p.slug).not.toMatch(/TODO/);
+        expect(p.todo ?? [], p.slug).toEqual([]);
+      });
+  });
+
   it('has five recent projects, each with a detail write-up, and six earlier builds', () => {
     const recent = studioProjects.filter((p) => p.tier === 'recent');
     const earlier = studioProjects.filter((p) => p.tier === 'earlier');
