@@ -1,0 +1,83 @@
+.term {
+  width: 100%;
+  border-radius: var(--radius-m);
+  background: #0f1115;
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  overflow: hidden;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+}
+
+.lights {
+  display: flex;
+  gap: 6px;
+}
+
+.lights i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.title {
+  margin-inline: auto;
+  translate: -24px 0;
+}
+
+.body {
+  padding: 18px 18px 22px;
+  min-height: 236px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.cmd {
+  display: flex;
+  gap: 10px;
+  color: var(--ink);
+  white-space: pre;
+}
+
+.prompt {
+  color: var(--accent);
+}
+
+.out {
+  margin-top: 3px;
+  padding-left: 20px;
+  color: var(--ink-muted);
+}
+
+.ok {
+  color: #7fc98f;
+}
+
+.idle {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1em;
+  background: var(--ink);
+  vertical-align: -0.12em;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

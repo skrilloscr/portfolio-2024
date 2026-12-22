@@ -1,0 +1,93 @@
+.section {
+  padding-block: var(--space-10) var(--space-9);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 64px;
+}
+
+.eyebrow {
+  color: var(--ink-muted);
+  margin-bottom: var(--space-5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.portrait {
+  width: 88px;
+  height: 88px;
+  margin-bottom: var(--space-5);
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 6px var(--bg), 0 0 0 7px var(--accent);
+}
+
+.figure {
+  width: 168px;
+  margin: 0 0 var(--space-3);
+  /* the artwork stops at the waist: fade it out instead of a hard cut */
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  max-width: 14ch;
+}
+
+.intro {
+  margin-top: var(--space-5);
+  color: var(--ink-muted);
+  max-width: 44ch;
+  font-size: 1.05rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 72px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list li > span {
+  color: var(--ink-muted);
+}
+
+.list a {
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .list li {
+    grid-template-columns: 1fr auto;
+    padding-block: var(--space-4);
+  }
+  .list li > span {
+    grid-column: 1 / -1;
+  }
+}

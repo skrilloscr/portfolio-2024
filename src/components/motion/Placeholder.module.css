@@ -1,0 +1,39 @@
+.ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ink-muted);
+}
+
+.civil {
+  background-color: var(--surface-2);
+  background-image:
+    repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 10px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
+}
+
+.studio {
+  background:
+    radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    radial-gradient(100% 80% at 90% 100%, rgba(120, 140, 255, 0.12), transparent 60%),
+    var(--surface-2);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.caption {
+  font-size: 0.8rem;
+}

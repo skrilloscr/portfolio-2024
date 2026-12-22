@@ -1,0 +1,62 @@
+:root {
+  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --font-display: var(--font-sans);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 144px;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --page-max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+
+/* Civil: blueprint on warm drafting paper */
+[data-theme='civil'] {
+  --bg: #f2eee5;
+  --surface: #faf7f1;
+  --surface-2: #e9e3d6;
+  --ink: #13203b;
+  --ink-muted: #4a5670;
+  --line: rgba(19, 32, 59, 0.14);
+  --line-strong: rgba(19, 32, 59, 0.32);
+  --grid: rgba(19, 32, 59, 0.06);
+  --accent: #2449b8;
+  --accent-ink: #faf7f1;
+  --button: #13203b;
+  --button-ink: #faf7f1;
+  --font-display: 'Big Shoulders Stencil', 'Arial Narrow', var(--font-sans);
+  color-scheme: light;
+}
+
+/* Studio: night workshop */
+[data-theme='studio'] {
+  --bg: #0b0c0f;
+  --surface: #14161b;
+  --surface-2: #1c1f26;
+  --ink: #edebe6;
+  --ink-muted: #9a9ea8;
+  --line: rgba(237, 235, 230, 0.09);
+  --line-strong: rgba(237, 235, 230, 0.22);
+  --grid: rgba(237, 235, 230, 0.04);
+  --accent: #e9b44c;
+  --accent-ink: #0b0c0f;
+  --button: #e9b44c;
+  --button-ink: #0b0c0f;
+  --font-display: 'Martian Mono', var(--font-mono);
+  color-scheme: dark;
+}

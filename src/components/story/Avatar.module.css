@@ -1,0 +1,26 @@
+.root {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.head {
+  position: absolute;
+  inset: 0;
+  transform-origin: 52% 70%;
+}
+
+.art,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform 70ms ease-out;
+}

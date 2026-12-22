@@ -1,0 +1,298 @@
+/* Tall track; the inner frame stays pinned while the drawing builds. */
+.wrap {
+  position: relative;
+  height: 360vh;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--surface-2);
+  border-block: 1px solid var(--line);
+}
+
+.wrap[data-static='true'] {
+  height: auto;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-block: 88px var(--space-7);
+}
+
+.wrap[data-static='true'] .sticky {
+  position: static;
+  min-height: 0;
+  padding-block: var(--space-9);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.stage {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.lede {
+  margin-top: var(--space-5);
+  color: var(--ink-muted);
+  max-width: 44ch;
+}
+
+.phases {
+  list-style: none;
+  margin: var(--space-6) 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.phases li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+  transition: color 240ms var(--ease-out);
+}
+
+.phases li[data-state='active'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.phases li[data-state='done'] {
+  color: var(--ink);
+}
+
+.phaseNo {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.phases li[data-state='todo'] .phaseNo {
+  color: var(--ink-muted);
+}
+
+.link {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.figure {
+  margin: 0;
+}
+
+.sheet {
+  position: relative;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 30px 60px -30px rgba(19, 32, 59, 0.35);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.counter {
+  position: absolute;
+  left: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(10px, 1.4vw, 18px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.of {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.caption {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* Drawing */
+.gridLine {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+  opacity: 0.55;
+}
+
+.bubble {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.bubbleText,
+.level {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--accent);
+}
+
+.dashed {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 6;
+}
+
+.ground {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.slab {
+  fill: var(--ink);
+}
+
+.wall {
+  fill: var(--ink);
+}
+
+.duct {
+  fill: none;
+  stroke: #c2672c;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.roomA {
+  fill: #ead9bd;
+}
+
+.roomB {
+  fill: #d4dfd3;
+}
+
+.roomC {
+  fill: #f1e6d4;
+}
+
+.joinery {
+  fill: #b98f62;
+}
+
+.slide {
+  fill: #e0a26a;
+}
+
+.rug {
+  fill: #c9d6e8;
+}
+
+.glass {
+  fill: rgba(36, 73, 184, 0.12);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.check {
+  fill: var(--surface);
+  stroke: #2e7d4f;
+  stroke-width: 1.5;
+}
+
+.tick {
+  fill: none;
+  stroke: #2e7d4f;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stampBox {
+  fill: rgba(250, 247, 241, 0.85);
+  stroke: #b03a2e;
+  stroke-width: 3;
+}
+
+.stampBig {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  fill: #b03a2e;
+}
+
+.stampSmall {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  fill: #b03a2e;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    height: 300vh;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  /* On narrow screens the drawing leads and the phase list stays compact. */
+  .figure {
+    order: -1;
+  }
+  .lede,
+  .link {
+    display: none;
+  }
+  .wrap[data-static='true'] .lede,
+  .wrap[data-static='true'] .link {
+    display: block;
+  }
+  .phases {
+    margin: var(--space-4) 0 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-4);
+  }
+  .phases li {
+    font-size: 0.85rem;
+    padding: 6px 0;
+  }
+}
