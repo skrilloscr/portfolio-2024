@@ -10,8 +10,8 @@ import sitePilot from '../assets/studio/sitepilot-ai.webp';
 import cinematic3d from '../assets/studio/cinematic-3d-site.webp';
 import mothByCloth from '../assets/studio/moth-by-cloth.webp';
 import artifitia from '../assets/studio/artifitia.webp';
+import businessServices from '../assets/studio/business-services-3d-site.webp';
 
-const TODO_SHOT = 'Add a screenshot';
 const TODO_WRITEUP = 'Midhun to check write-up';
 
 export const studioKinds = ['Web app', 'Website', 'Game', 'Clone/UI'];
@@ -60,7 +60,7 @@ export const studioProjects = [
     summary:
       'A premium English/Arabic marketing site with a 3D front end and an enquiry pipeline for a Dubai business-setup firm.',
     links: {},
-    image: null,
+    image: businessServices,
     detail: {
       problem:
         'A business-services firm needed a site that feels premium, works fully in English and Arabic, and turns visitors into enquiries the team can follow up.',
@@ -74,7 +74,7 @@ export const studioProjects = [
       ],
       role: 'Design and full-stack development.',
     },
-    todo: [TODO_SHOT, TODO_WRITEUP],
+    todo: [TODO_WRITEUP],
   },
   {
     slug: 'cinematic-media-site',
