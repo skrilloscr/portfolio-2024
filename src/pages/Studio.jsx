@@ -122,7 +122,7 @@ export default function Studio() {
           </div>
           <div className={styles.heroTerm}>
             <div className={styles.peek}>
-              <Avatar side="studio" />
+              <Avatar side="studio" pose="studio" />
             </div>
             <Terminal lines={TERMINAL} label="Terminal: a new idea is scoped, built and deployed" />
           </div>
@@ -200,8 +200,15 @@ export default function Studio() {
 
       {/* branch: ideas */}
       <section id="ideas" className={`container ${styles.ideas}`} aria-labelledby="ideas-title">
-        <p className={styles.stage}>{commit('ideas')}</p>
-        <h2 id="ideas-title" className={styles.h2}>Ideas in progress</h2>
+        <div className={styles.ideasHead}>
+          <div>
+            <p className={styles.stage}>{commit('ideas')}</p>
+            <h2 id="ideas-title" className={styles.h2}>Ideas in progress</h2>
+          </div>
+          <div className={styles.ideaAvatar}>
+            <Avatar side="studio" pose="idea" look="up" />
+          </div>
+        </div>
         <ul className={styles.ideaList}>
           {ideas.map((idea, i) => (
             <motion.li
@@ -288,6 +295,7 @@ export default function Studio() {
       <ContactSection
         title="Have an idea? Let’s talk."
         intro="Tell me what you’re trying to build. I’ll tell you honestly how I’d approach it."
+        figure={<Avatar side="studio" pose="wave" />}
       />
     </SideLayout>
   );

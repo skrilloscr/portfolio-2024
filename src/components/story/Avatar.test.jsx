@@ -47,3 +47,14 @@ it('can be told where to look', () => {
   const { container } = render(<Avatar look="left" />);
   expect(container.querySelector('[data-eyes]').dataset.look).toBe('left');
 });
+
+it('offers the studio, idea and wave poses, with eyes placed for each', () => {
+  const { container, rerender } = render(<Avatar pose="studio" />);
+  expect(container.firstChild).toHaveAttribute('data-pose', 'studio');
+  const studioEye = container.querySelector('[data-eyes] ellipse').getAttribute('cx');
+  rerender(<Avatar pose="wave" />);
+  expect(container.firstChild).toHaveAttribute('data-pose', 'wave');
+  expect(container.querySelector('[data-eyes] ellipse').getAttribute('cx')).not.toBe(studioEye);
+  rerender(<Avatar pose="idea" />);
+  expect(container.firstChild).toHaveAttribute('data-pose', 'idea');
+});

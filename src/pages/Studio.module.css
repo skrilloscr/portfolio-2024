@@ -119,7 +119,8 @@
 }
 
 .peek > div {
-  clip-path: inset(0 0 30% 0);
+  /* the laptop in the artwork is never shown: the terminal is the laptop */
+  clip-path: inset(0 0 14% 0);
 }
 
 /* build: work */
@@ -171,6 +172,20 @@
 /* branch: ideas */
 .ideas {
   padding-block: var(--space-9);
+}
+
+.ideasHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.ideaAvatar {
+  flex: none;
+  width: clamp(110px, 14vw, 190px);
+  margin-bottom: calc(var(--space-7) * -1);
+  mask-image: linear-gradient(to bottom, #000 75%, transparent);
 }
 
 .ideaList {
